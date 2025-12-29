@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Nayeli Abigail</title>
+  <style>
+    /* ESTILOS GENERALES */
+    body {
+      margin: 0;
+      padding: 0;
+      /* Fondo Celeste Degradado */
+      background: linear-gradient(to bottom, #89f7fe, #66a6ff);
+      background-attachment: fixed;
+      color: #1a1a1a;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* --- FONDO DE ESTRELLAS (Invertido) --- */
+    .stars, .twinkling {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%; height: 100%;
+      display: block;
+      filter: invert(1);
+    }
+    .stars {
+      background: #000 url('http://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+      z-index: -3;
+      opacity: 0.5;
+    }
+    .twinkling {
+      background: transparent url('http://www.script-tutorials.com/demos/360/images/twinkling.png') repeat top center;
+      z-index: -2;
+      animation: move-twink-back 200s linear infinite;
+      opacity: 0.3;
+    }
+    @keyframes move-twink-back {
+      from {background-position:0 0;}
+      to {background-position:-10000px 5000px;}
+    }
+
+    /* --- LLUVIA DE ESTRELLAS --- */
+    .meteor-shower {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .meteor {
+      position: absolute;
+      top: -100px;
+      width: 2px;
+      height: 90px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,20,60,0.6));
+      transform: rotate(-45deg);
+      opacity: 0;
+    }
+
+    @keyframes meteor-fall {
+      0% { opacity: 1; margin-top: -100px; margin-right: 0px; }
+      10% { opacity: 1; }
+      70% { opacity: 0.3;}
+      100% { opacity: 0; margin-top: 120vh; margin-left: -100vw; }
+    }
+
+    .meteor:nth-child(1) { left: 80%; animation: meteor-fall 4s linear infinite; animation-delay: 1s; height: 60px;}
+    .meteor:nth-child(2) { left: 60%; animation: meteor-fall 6s linear infinite; animation-delay: 3s; height: 100px;}
+    .meteor:nth-child(3) { left: 30%; animation: meteor-fall 5s linear infinite; animation-delay: 5s; }
+    .meteor:nth-child(4) { left: 90%; animation: meteor-fall 3s linear infinite; animation-delay: 0s; height: 120px;}
+    .meteor:nth-child(5) { left: 10%; animation: meteor-fall 7s linear infinite; animation-delay: 2s; }
+    .meteor:nth-child(6) { left: 50%; animation: meteor-fall 5s linear infinite; animation-delay: 7s; height: 80px;}
+    .meteor:nth-child(7) { left: 20%; animation: meteor-fall 4s linear infinite; animation-delay: 9s; }
+    .meteor:nth-child(8) { left: 70%; animation: meteor-fall 6s linear infinite; animation-delay: 4s; height: 90px;}
+    .meteor:nth-child(9) { left: 40%; animation: meteor-fall 5s linear infinite; animation-delay: 6s; }
+    .meteor:nth-child(10){ left: 95%; animation: meteor-fall 3s linear infinite; animation-delay: 8s; height: 150px;}
+
+    /* --- ESTILOS DE CONTENIDO --- */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 50px 20px;
+      text-align: center;
+      position: relative; z-index: 10;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      color: #003366;
+      text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      color: #444;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 3s forwards 1s;
+    }
+
+    .intro {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Botón de Música */
+    .btn-music {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background: #0056b3;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      margin-top: 20px;
+      animation: fadeIn 3s forwards 2s;
+      opacity: 0;
+      z-index: 100;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-music:hover {
+      transform: scale(1.1);
+      background: #003366;
+    }
+
+    /* Indicador de Scroll */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      font-size: 1.5rem;
+      color: #003366;
+      animation: bounce 2s infinite;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease-in, visibility 1s;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-20px);}
+      60% {transform: translateY(-10px);}
+    }
+
+    /* TARJETAS DE HISTORIA */
+    .story-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 120px 0;
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 10px 25px rgba(0, 50, 100, 0.15);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+      color: #2c3e50;
+    }
+
+    .story-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-card img, .story-card video {
+      max-width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 4px solid #ffd700;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .story-card video {
+      width: 100%;
+      background-color: #000;
+    }
+
+    .story-card h2 {
+      font-size: 2.2rem;
+      color: #0056b3;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .story-card p {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: #333;
+      text-align: justify;
+      text-align-last: center;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #e91e63;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    /* BOTÓN PARA EL LINK DE YOUTUBE */
+    .song-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background-color: #ff0000; /* Color rojo YouTube */
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .song-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      background-color: #cc0000;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .heart {
+      font-size: 5rem;
+      margin-top: 50px;
+      color: #e91e63;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+  </style>
+</head>
+<body>
+
+<audio id="audioPlayer" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars"></div>
+<div class="twinkling"></div>
+
+<div class="meteor-shower">
+  <div class="meteor"></div><div class="meteor"></div><div class="meteor"></div>
+  <div class="meteor"></div><div class="meteor"></div><div class="meteor"></div>
+  <div class="meteor"></div><div class="meteor"></div><div class="meteor"></div>
+  <div class="meteor"></div>
+</div>
+
+<div class="container">
+
+  <div class="intro">
+    <h1>Nayeli Abigail</h1>
+    <div class="subtitle">21 Años Brillando</div>
+    <p style="max-width: 600px; font-size: 1.2rem; margin-bottom: 20px; font-weight: 500;">Una historia escrita en las estrellas...</p>
+
+    <button class="btn-music" onclick="startExperience()">🎵 Comenzar Experiencia 🎵</button>
+
+    <div class="scroll-indicator" id="scrollIndicator">⬇ Desliza para leer ⬇</div>
+  </div>
+
+  <div class="story-card">
+    <h2>Tu sonrisa es....</h2>
+    <img src="img/foto1.jpg" alt="Foto inicio">
+    <p>
+      Hace 21 años, apareció la chispa para que naciera una de las personas que más impacto ha llegado a tener en mi existencia. A veces pienso en la suerte que tuve de que nuestros tiempos coincidieran. Desde que te conocí, no solo vi a una chica más; vi una fuerza de la naturaleza. Vi mucha tenacidad y valentía en alguien que, aun temblando, decidía avanzar. Fui testigo en primera fila de cómo aprendías a convivir con tus propios miedos e inseguridades, no negándolos, sino mirándolos a los ojos para superar cada obstáculo que la vida te ponía enfrente.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>La poesía mas....</h2>
+    <img src="img/foto2.jpg" alt="Foto juntos o abrazados">
+    <p>
+      Con el tiempo, me permitiste entrar en tu santuario; conocí tu lado sensible, abracé esos miedos tuyos como si fueran míos y traté, con cada gesto, de enseñarte que no todo lo que ves a tu alrededor es oscuridad, que existen mil razones por las cuales luchar y que tú eres la principal de ellas.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>Hermosa que he leido </h2>
+    <img src="img/foto3.jpg" alt="Foto retrato de ella">
+    <p>
+      Nayeli Abigail López Miranda, llevas un brillo en tu mirada que busco inconscientemente cada día al mirar el cielo, porque se ha convertido en mi norte. Eres una paradoja perfecta: tienes la ternura y delicadeza de una flor, pero al mismo tiempo la dureza inquebrantable de una roca y la ferocidad de un león. Esa complejidad es lo que te hace única.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>A tu lado...</h2>
+    <video controls>
+      <source src="img/video1.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de videos.
+    </video>
+    <p>
+      Desde aquel año 2022, casi sin darnos cuenta, nuestras vidas se entrelazaron. He tenido el honor de acompañarte en tus momentos de mayor crecimiento.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>Las estrellas fugaces...</h2>
+    <img src="img/foto4.jpg" alt="Foto emotiva">
+    <p>
+      Vi cómo llorabas desconsoladamente, dejando caer tus barreras y abriéndome tu lado más vulnerable. Y a pesar de que a veces yo no tenía las palabras exactas, supe que lo importante era estar ahí. No importaba si el momento era malo o bueno, porque desde el primer día que te vi, me hice una promesa silenciosa: acompañarte en todo.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>Son eternas</h2>
+    <img src="img/foto5.jpg" alt="Foto feliz">
+    <p>
+      Por eso, Abigail, te pido que jamás pierdas esa esencia de la cual me enamoré. Jamás dejes que se apague ese brillo en tus ojos. Sigue superándote, y si algún día el miedo regresa, créeme que siempre estaré ahí. No solo para apoyarte, sino para ser tu refugio cuando sientas que el mundo se acaba.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>Podria decirte tantas cosas..</h2>
+    <video controls>
+      <source src="img/video2.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de videos.
+    </video>
+    <p>
+      A mí me contaron que las mejores historias eran aquellas de amor a primera vista, un flechazo instantáneo. Pero contigo entendí que las mejores historias de amor son los viajes de descubrimiento mutuo, las que se construyen con paciencia y con tiempo.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <h2>Pero solo fijate en como te miro</h2>
+    <img src="img/foto6.jpg" alt="Foto final favorita">
+    <p>
+      Gracias por esas conversaciones cotidianas, por esos momentos sencillos y por tu sonrisa, que fue la única capaz de derribar mis muros y hacerme ver más allá de cualquier orgullo y prejuicio.
+    </p>
+    <p style="margin-top: 20px;">
+      Feliz cumpleaños. Que este nuevo año sea solo el siguiente capítulo de esta historia que quiero seguir escribiendo a tu lado. Y si mis palabras no bastaran, deja que suene de fondo <strong>'I Won't Give Up' de Jason Mraz</strong>; porque tal como dice esa canción, en inglés o en español, mi promesa es la misma: no me rendiré con nosotros, incluso si los cielos se vuelven difíciles, porque te estoy entregando todo mi amor y todavía estoy aquí, mirando hacia arriba, hacia ti.
+    </p>
+
+    <a href="https://www.youtube.com/watch?v=tsKhBBXPZx4&list=RDtsKhBBXPZx4&start_radio=1" target="_blank" class="song-link">
+      🎵 Escuchar y ver letra en YouTube
+    </a>
+
+    <div class="heart">❤️</div>
+  </div>
+
+</div>
+
+<script>
+  function startExperience() {
+    var audio = document.getElementById("audioPlayer");
+    var btn = document.querySelector(".btn-music");
+    var scroll = document.getElementById("scrollIndicator");
+
+    btn.style.display = 'none';
+    scroll.style.visibility = 'visible';
+    scroll.style.opacity = '1';
+
+    audio.volume = 0.5;
+    audio.play().catch(error => {
+      console.log("Audio autoplay prevented:", error);
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.story-card').forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
